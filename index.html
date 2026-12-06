@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>日本の税金シミュレーター【2026年（令和8年）最新税制対応】仮想通貨先物・株・NISA・タイミー・副業を一括計算</title>
+  <meta name="description" content="日本で稼いだ金額にかかる所得税・住民税・復興特別所得税・個人事業税・手取り額を即時計算。会社員給与・タイミー（スキマバイト）・仮想通貨の先物取引や現物・株・NISA・FX・フリーランス・競馬など18種類の収入を自由に組み合わせて2026年（令和8年・178万円の壁）最新税制で試算できます。">
+  <meta name="theme-color" content="#1B3F72">
+  <link rel="canonical" href="https://pg-darksan.github.io/japan-tax-simulator/">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="日本の税金シミュレーター">
+  <meta property="og:title" content="日本の税金シミュレーター【2026年最新税制】仮想通貨先物・株・タイミーも一括試算">
+  <meta property="og:description" content="給与・タイミー・仮想通貨（先物/現物）・株・NISA・FX・フリーランス・競馬など多様な収入を組み合わせて、日本の税金と手取り、確定申告の必要性を一目で計算。">
+  <meta property="og:url" content="https://pg-darksan.github.io/japan-tax-simulator/">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;700;900&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css?v=1">
+</head>
+<body>
+  <!-- Sticky Navigation Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="#top">
+        <img class="brand-mark" src="./favicon.svg" alt="" width="34" height="34">
+        <span class="brand-text">
+          <span class="brand-title">日本の税金シミュレーター</span>
+          <span class="brand-sub">JAPAN TAX SIMULATOR · 2026 EDITION</span>
+        </span>
+      </a>
+
+      <nav class="header-nav" aria-label="ページ内ナビゲーション">
+        <a href="#simulator">シミュレーター</a>
+        <a href="#analysis">税率分析・比較</a>
+        <a href="#case-guide">稼ぎ方別ガイド</a>
+        <a href="#faq">よくある質問</a>
+      </nav>
+
+      <div class="header-meta">
+        <a class="header-visitor-pill" href="#visitor-counter-section" title="来客数カウンターの詳細を見る">
+          <span>累計来客</span>
+          <strong id="header-visitor-count" class="tabular">---</strong>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="hero-kicker">2026年（令和8年）最新税制・178万円の壁・暗号資産改正比較対応</span>
+          <h1 class="hero-title">稼ぎ方ごとの日本の税金を、<br>組み合わせて一瞬でシミュレーション。</h1>
+          <p class="hero-lead">
+            会社員の給与はもちろん、<strong>仮想通貨の先物取引・現物</strong>、<strong>株・NISA・配当</strong>、<strong>タイミー等のスキマバイト</strong>、<strong>国内／海外FX</strong>、<strong>フリーランス・競馬</strong>まで18種類の収入に対応。
+            総合課税の累進ジャンプや損益通算、確定申告・住民税申告の必要度までリアルタイムに算出します。
+          </p>
+        </div>
+
+        <div class="regime-box" role="group" aria-label="適用税制年度の切替">
+          <div class="regime-box-head">
+            <span class="regime-label">適用する税制ルール</span>
+            <span class="regime-hint">比較切替OK</span>
+          </div>
+          <div class="regime-tabs">
+            <button type="button" id="regime-2026" class="regime-btn is-active" data-regime="2026" aria-pressed="true">
+              <span class="regime-btn-main">2026年（令和8年・現行）</span>
+              <span class="regime-btn-sub">178万の壁 / 仮想通貨は総合</span>
+            </button>
+            <button type="button" id="regime-2028" class="regime-btn" data-regime="2028_crypto" aria-pressed="false">
+              <span class="regime-btn-main">2028見込み（暗号資産分離）</span>
+              <span class="regime-btn-sub">国内特定暗号資産 20.315%</span>
+            </button>
+            <button type="button" id="regime-2025" class="regime-btn" data-regime="2025" aria-pressed="false">
+              <span class="regime-btn-main">2025年（令和7年）</span>
+              <span class="regime-btn-sub">160万の壁（基礎95/給与65）</span>
+            </button>
+            <button type="button" id="regime-2024" class="regime-btn" data-regime="2024" aria-pressed="false">
+              <span class="regime-btn-main">2024年以前（令和6年）</span>
+              <span class="regime-btn-sub">旧103万の壁（基礎48/給与55）</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- One-Click Scenario Presets -->
+    <section class="preset-section" aria-label="よくあるケース別プリセット">
+      <div class="container">
+        <div class="preset-header">
+          <h2 class="preset-heading">よくある稼ぎ方プリセットから即スタート</h2>
+          <span class="preset-sub">クリックするだけで収入構成を自動入力（あとから金額や項目を自由に変更できます）</span>
+        </div>
+        <div id="preset-grid" class="preset-grid"></div>
+      </div>
+    </section>
+
+    <!-- Main 2-Column Simulator Workspace -->
+    <section id="simulator" class="workspace-section">
+      <div class="container workspace-grid">
+        <!-- Left Column: Income Builder & Deductions -->
+        <div>
+          <div class="panel">
+            <div class="panel-head">
+              <h2 class="panel-title">1. 収入の組み合わせを入力</h2>
+              <div class="toolbar-group">
+                <div class="segmented" role="group" aria-label="入力単位の切替">
+                  <button type="button" id="unit-man-btn" class="segmented-btn is-active" data-unit="man" aria-pressed="true">万円単位</button>
+                  <button type="button" id="unit-yen-btn" class="segmented-btn" data-unit="yen" aria-pressed="false">円単位</button>
+                </div>
+                <button type="button" id="clear-all-btn" class="btn btn-ghost btn-sm">全クリア</button>
+              </div>
+            </div>
+
+            <div class="panel-body">
+              <div id="income-list" class="income-list" aria-live="polite"></div>
+
+              <!-- Categorized Income Picker -->
+              <div class="add-income-block">
+                <div class="add-income-head">
+                  <h3 class="add-income-title">＋ 別の収入タイプを追加する（18種類対応）</h3>
+                  <label class="sr-only" for="picker-search">収入タイプを検索</label>
+                  <input id="picker-search" class="picker-search" type="search" placeholder="検索：タイミー、先物、NISA、競馬…">
+                </div>
+                <div id="picker-cat-tabs" class="cat-tabs" role="tablist" aria-label="収入カテゴリ"></div>
+                <div id="picker-grid" class="picker-grid"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Deductions & Social Insurance Panel -->
+          <div class="panel deductions-panel">
+            <div class="panel-head">
+              <h2 class="panel-title">2. 社会保険料・各種控除</h2>
+              <span class="regime-hint">基礎控除は所得に応じて自動判定</span>
+            </div>
+            <div class="panel-body">
+              <div class="deductions-grid">
+                <div class="field">
+                  <label class="field-label" for="ded-social-mode">社会保険料の計算方法</label>
+                  <select id="ded-social-mode" class="select-input">
+                    <option value="auto_employee">会社員・社会保険（自動概算 約14.7%）</option>
+                    <option value="auto_self">フリーランス・国保＋国民年金（自動概算）</option>
+                    <option value="manual">手入力（学生・扶養内は0円を入力）</option>
+                  </select>
+                </div>
+
+                <div class="field" id="ded-social-manual-wrap" style="display:none;">
+                  <label class="field-label" for="ded-social-manual">社会保険料（年間支払額）</label>
+                  <div class="input-wrap">
+                    <input id="ded-social-manual" class="num-input" type="number" min="0" step="1" value="0">
+                    <span class="input-unit" data-ded-unit>万円</span>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <span class="field-label">手取り計算オプション</span>
+                  <label class="toggle-row" for="ded-include-social">
+                    <input id="ded-include-social" type="checkbox" checked>
+                    <span>手取りから社会保険料も差し引く</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="deductions-summary-strip">
+                <span>自動適用 基礎控除：<strong id="ded-basic-auto" class="tabular">---</strong></span>
+                <span>社会保険料控除：<strong id="ded-social-auto" class="tabular">---</strong></span>
+                <span>ふるさと納税上限：<strong id="ded-furusato-hint" class="tabular">---</strong></span>
+              </div>
+
+              <details class="extra-deductions-details">
+                <summary>
+                  <span>その他の控除を詳しく設定する（配偶者・扶養・iDeCo・ふるさと納税・医療費・事業税率）</span>
+                  <span aria-hidden="true">▾</span>
+                </summary>
+                <div class="extra-deductions-body">
+                  <div class="deductions-grid">
+                    <div class="field">
+                      <span class="field-label">配偶者控除（所得要件内）</span>
+                      <label class="toggle-row" for="ded-spouse">
+                        <input id="ded-spouse" type="checkbox">
+                        <span>配偶者控除あり（最大38万円）</span>
+                      </label>
+                    </div>
+
+                    <div class="field">
+                      <label class="field-label" for="ded-dep-general">一般扶養（16〜18歳・23〜69歳）</label>
+                      <div class="input-wrap">
+                        <input id="ded-dep-general" class="num-input" type="number" min="0" max="10" step="1" value="0">
+                        <span class="input-unit">人</span>
+                      </div>
+                    </div>
+
+                    <div class="field">
+                      <label class="field-label" for="ded-dep-specific">特定扶養（19〜22歳・大学生等）</label>
+                      <div class="input-wrap">
+                        <input id="ded-dep-specific" class="num-input" type="number" min="0" max="10" step="1" value="0">
+                        <span class="input-unit">人</span>
+                      </div>
+                    </div>
+
+                    <div class="field">
+                      <label class="field-label" for="ded-dep-elderly">老人扶養（70歳以上）</label>
+                      <div class="input-wrap">
+                        <input id="ded-dep-elderly" class="num-input" type="number" min="0" max="10" step="1" value="0">
+                        <span class="input-unit">人</span>
+                      </div>
+                    </div>
+
+                    <div class="field">
+                      <label class="field-label" for="ded-ideco">iDeCo・小規模企業共済（年額）</label>
+                      <div class="input-wrap">
+                        <input id="ded-ideco" class="num-input" type="number" min="0" step="1" value="0">
+                        <span class="input-unit" data-ded-unit>万円</span>
+                      </div>
+                    </div>
+
+                    <div class="field">
+                      <label class="field-label" for="ded-life-ins">生命保険料控除（最大12万円）</label>
+                      <div class="input-wrap">
+                        <input id="ded-life-ins" class="num-input" type="number" min="0" step="0.5" value="0">
+                        <span class="input-unit" data-ded-unit>万円</span>
+                      </div>
+                    </div>
+
+                    <div class="field">
+                      <label class="field-label" for="ded-medical">医療費控除（10万超の部分）</label>
+                      <div class="input-wrap">
+                        <input id="ded-medical" class="num-input" type="number" min="0" step="1" value="0">
+                        <span class="input-unit" data-ded-unit>万円</span>
+                      </div>
+                    </div>
+
+                    <div class="field">
+                      <label class="field-label" for="ded-furusato">ふるさと納税（年間寄付額）</label>
+                      <div class="input-wrap">
+                        <input id="ded-furusato" class="num-input" type="number" min="0" step="1" value="0">
+                        <span class="input-unit" data-ded-unit>万円</span>
+                      </div>
+                    </div>
+
+                    <div class="field">
+                      <label class="field-label" for="ded-business-tax-rate">個人事業税の業種税率（事業所得時）</label>
+                      <select id="ded-business-tax-rate" class="select-input">
+                        <option value="0.05" selected>5%（第1種・第3種標準：IT請負/デザイン/小売等）</option>
+                        <option value="0.04">4%（第2種：畜産業・水産業等）</option>
+                        <option value="0.03">3%（第3種一部：あんま・鍼灸等）</option>
+                        <option value="0">0%（法定外業種：文筆業・漫画家・プログラマー一部等）</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Sticky Live Results & Filing Diagnostics -->
+        <aside id="result-column" class="result-sticky" aria-label="計算結果と確定申告判定">
+          <div id="result-hero-card" class="result-hero-card">
+            <div class="result-hero-top">
+              <span class="result-hero-label">年間税金合計（所得税＋住民税＋事業税）</span>
+              <span id="res-regime-pill" class="result-regime-pill">2026年（令和8年・現行）</span>
+            </div>
+            <p id="res-total-tax" class="result-main-amount tabular">---</p>
+
+            <div class="result-kpi-row">
+              <div class="result-kpi">
+                <span id="res-take-home-label" class="result-kpi-label">推定手取り（税・社保後）</span>
+                <span id="res-take-home" class="result-kpi-val result-kpi-val--takehome tabular">---</span>
+              </div>
+              <div class="result-kpi">
+                <span class="result-kpi-label">純利益に対する実効税率</span>
+                <span id="res-effective-rate" class="result-kpi-val tabular">---</span>
+              </div>
+            </div>
+
+            <div class="dist-bar-wrap" aria-label="純利益に対する手取りと税負担の割合">
+              <div class="dist-bar">
+                <div id="seg-takehome" class="dist-seg dist-seg--takehome" style="width:0%"></div>
+                <div id="seg-income" class="dist-seg dist-seg--income" style="width:0%"></div>
+                <div id="seg-resident" class="dist-seg dist-seg--resident" style="width:0%"></div>
+                <div id="seg-business" class="dist-seg dist-seg--business" style="width:0%"></div>
+                <div id="seg-social" class="dist-seg dist-seg--social" style="width:0%"></div>
+              </div>
+              <div id="dist-legend" class="dist-legend"></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h2 class="panel-title">税額の内訳明細</h2>
+              <span class="regime-hint">純利益 <strong id="res-profit-total" class="tabular">---</strong></span>
+            </div>
+            <div class="panel-body">
+              <table class="ledger-table">
+                <tbody id="result-ledger-body"></tbody>
+              </table>
+
+              <div id="marginal-callout" class="marginal-callout"></div>
+
+              <div class="result-actions">
+                <button type="button" id="copy-summary-btn" class="btn btn-outline btn-sm">結果をテキストコピー</button>
+                <button type="button" id="copy-url-btn" class="btn btn-primary btn-sm">この試算URLをコピー</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h2 class="panel-title">確定申告・税制チェック診断</h2>
+            </div>
+            <div class="panel-body">
+              <div id="diagnostics-list" class="diagnostics-list"></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Visual Tax Analysis & Step-by-Step Ledger -->
+    <section id="analysis" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">VISUAL BREAKDOWN &amp; REGIME COMPARISON</span>
+          <h2 class="section-title">累進税率の階段と、課税方式ごとの税額比較</h2>
+          <p class="section-desc">
+            「なぜこの金額になるのか」を所得税の7段階ブラケット（5%〜45%）と、株（20.315%）・2028年見込み暗号資産分離課税・給与単体との比較で直感的に確認できます。
+          </p>
+        </div>
+
+        <div class="analytics-grid">
+          <div class="chart-box">
+            <h3 class="chart-box-title">所得税 累進税率ブラケット分布（総合課税）</h3>
+            <p id="bracket-chart-sub" class="chart-box-sub">課税所得がどの税率帯に入っているかを可視化</p>
+            <div id="bracket-chart" class="bracket-list"></div>
+          </div>
+
+          <div class="chart-box">
+            <h3 class="chart-box-title">もし別の課税方式・税制だったら？比較</h3>
+            <p class="chart-box-sub">同じ純利益に対する「税金合計」の比較（社会保険料除く）</p>
+            <div id="comparison-chart" class="comparison-list"></div>
+          </div>
+        </div>
+
+        <div class="steps-box">
+          <h3 class="chart-box-title">計算プロセスの完全明細（4ステップ）</h3>
+          <p class="chart-box-sub" style="margin-bottom:0;">収入から所得区分・損益通算・各種控除・最終税額までの計算根拠をそのまま公開しています。</p>
+          <div id="steps-grid" class="steps-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mid-Page Sponsor Banner: HisatorNotebook -->
+    <section class="sponsor-section" aria-label="スポンサー広告">
+      <div class="container">
+        <aside id="hisator-mid-banner" class="sponsor-banner" aria-label="スポンサー広告 HisatorNotebook">
+          <picture>
+            <source srcset="./assets/hisator-logo.webp" type="image/webp">
+            <img class="sponsor-icon" src="./assets/hisator-logo.png" alt="HisatorNotebook ロゴ" width="62" height="62">
+          </picture>
+          <div>
+            <span class="sponsor-pr-badge">PR / SPONSORED</span>
+            <h2 class="sponsor-title">HisatorNotebook — マップもノートもPDFも、1つのワークスペースに</h2>
+            <p class="sponsor-desc">
+              マインドマップ・自由ノート・PDF直接書き込み・Office編集・4画面分割・広告無しの集中動画プレイヤー・3大AI（Gemini / ChatGPT / Claude）連携を統合した Windows / Android 対応オールインワンアプリ。
+              確定申告の領収書PDF整理、仮想通貨・株のトレード記録、資格学習や日々のタスク整理まで直感操作でサクサクまとまります。
+            </p>
+            <div class="sponsor-features">
+              <span class="sponsor-feat-tag">マインドマップ ＆ 4画面分割</span>
+              <span class="sponsor-feat-tag">PDF直接書き込み・Office編集</span>
+              <span class="sponsor-feat-tag">3大AI連携（APIキー不要）</span>
+              <span class="sponsor-feat-tag">Windows / Android対応</span>
+            </div>
+          </div>
+          <div class="sponsor-cta-wrap">
+            <a class="btn btn-primary"
+               href="https://hisator-notebook.com/"
+               target="_blank"
+               rel="sponsored noopener noreferrer">
+              hisator-notebook.com を見る ↗
+            </a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Case-by-Case Tax Guide & FAQ -->
+    <section id="case-guide" class="guide-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">CASE-BY-CASE TAX GUIDE</span>
+          <h2 class="section-title">稼ぎ方別・日本の税金ポケット事典</h2>
+          <p class="section-desc">
+            間違いやすい「仮想通貨の先物取引」「タイミー（スキマバイト）」「株・NISA・海外FX」「個人事業税」「2026年178万円の壁」の要点を整理しました。
+          </p>
+        </div>
+
+        <div id="guide-tabs" class="guide-tabs" role="tablist" aria-label="ケース別税金ガイドの切替"></div>
+        <div id="guide-content"></div>
+
+        <h3 id="faq" class="faq-heading">よくある疑問 Q&amp;A</h3>
+        <div id="faq-list" class="faq-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mobile Floating Summary Bar -->
+  <div id="mobile-summary-bar" class="mobile-summary-bar is-hidden" aria-label="モバイル試算サマリー">
+    <div class="mobile-bar-metrics">
+      <div>
+        <span class="mobile-bar-label">税金合計</span>
+        <span id="mob-total-tax" class="mobile-bar-val">---</span>
+      </div>
+      <div>
+        <span class="mobile-bar-label">推定手取り</span>
+        <span id="mob-take-home" class="mobile-bar-val" style="color:#86efac;">---</span>
+      </div>
+    </div>
+    <a class="btn btn-primary btn-sm" href="#result-column">明細を見る</a>
+  </div>
+
+  <!-- Footer: Live Visitor Counter + HisatorNotebook PR Card + Disclaimer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Live Visitor Counter Panel -->
+        <section id="visitor-counter-section" class="counter-panel" aria-label="来客数カウンター">
+          <div class="counter-panel-head">
+            <h2 class="counter-panel-title">来客数カウンター</h2>
+            <span class="vc-status">
+              <span id="vc-status-dot" class="vc-status-dot" aria-hidden="true"></span>
+              <span id="vc-status-note">集計中...</span>
+            </span>
+          </div>
+
+          <div class="counter-metrics">
+            <div class="counter-card">
+              <span class="counter-card-label">累計来客数</span>
+              <span id="footer-visitor-count" class="counter-card-val tabular">---</span>
+            </div>
+            <div class="counter-card">
+              <span class="counter-card-label">本日の来客 (JST)</span>
+              <span id="today-visitor-count" class="counter-card-val tabular">---</span>
+            </div>
+            <div class="counter-card">
+              <span class="counter-card-label">あなたの訪問回数</span>
+              <span id="personal-visit-count" class="counter-card-val tabular">---</span>
+            </div>
+          </div>
+
+          <p class="counter-note">
+            全訪問者の累計・本日の来客数（日本時間）をリアルタイムに記録しています。同一ブラウザセッション内のリロード重複カウントを防ぎつつ、あなた個人の訪問回数はブラウザ内に安全保存されます。
+          </p>
+        </section>
+
+        <!-- Footer PR Card (HisatorNotebook) -->
+        <aside id="ad-footer-cta" class="footer-pr-card" aria-label="PR HisatorNotebook">
+          <div>
+            <div class="footer-pr-head">
+              <picture>
+                <source srcset="./assets/hisator-logo.webp" type="image/webp">
+                <img class="footer-pr-icon" src="./assets/hisator-logo.png" alt="HisatorNotebook" width="50" height="50">
+              </picture>
+              <div>
+                <span class="sponsor-pr-badge" style="margin-bottom:4px;">PR / SPONSORED</span>
+                <h2 class="footer-pr-title">HisatorNotebook</h2>
+              </div>
+            </div>
+            <p class="footer-pr-desc">
+              マップもノートも動画も1つに。マインドマップ、PDF書き込み、広告無しの集中動画プレイヤー、4画面分割、3大AI＆AI CLI連携まで備えた Windows / Android オールインワンワークスペース。
+            </p>
+          </div>
+          <div>
+            <a class="btn btn-primary"
+               href="https://hisator-notebook.com/"
+               target="_blank"
+               rel="sponsored noopener noreferrer">
+              hisator-notebook.com を開く ↗
+            </a>
+          </div>
+        </aside>
+      </div>
+
+      <div class="disclaimer-note">
+        <strong>税制計算の前提および広告表記について：</strong>
+        本サイトは国税庁公表の令和8年（2026年）分 所得税法・地方税法（基礎控除最大104万円・給与所得控除最低74万円・個人住民税基礎控除43万円等）および令和8年度税制改正法にもとづく概算シミュレーターです。
+        実際の納税額は、給与所得控除の別表第五、自治体別の住民税均等割・超過課税・非課税基準、社会保険の標準報酬月額、住宅ローン控除等の個別要件により異なる場合があります。
+        最終的な申告・納税判断は国税庁「確定申告書等作成コーナー」または税理士へご確認ください。
+        「PR」表記の枠は <strong>HisatorNotebook（hisator-notebook.com）</strong> のプロモーション広告です。入力した金額データはすべてお使いのブラウザ内だけで計算され、外部サーバーへ送信されません。
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 日本の税金シミュレーター (JAPAN TAX SIMULATOR)</span>
+        <div class="footer-links">
+          <a href="#simulator">シミュレーター</a>
+          <a href="#analysis">税率分析・比較</a>
+          <a href="#case-guide">稼ぎ方別ガイド</a>
+          <a href="#faq">Q&amp;A</a>
+          <a href="https://github.com/PG-Darksan/japan-tax-simulator" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a href="https://hisator-notebook.com/" target="_blank" rel="sponsored noopener noreferrer">HisatorNotebook [PR] ↗</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="./data.js?v=1" defer></script>
+  <script src="./tax-engine.js?v=1" defer></script>
+  <script src="./counter.js?v=1" defer></script>
+  <script src="./app.js?v=1" defer></script>
+</body>
+</html>
