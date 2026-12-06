@@ -256,7 +256,7 @@
     if (state.items.length === 0) {
       container.innerHTML = `
         <div class="income-empty">
-          <p>まだ収入が登録されていません。下の「収入タイプを追加」または上のプリセットから選んでください。</p>
+          <p>収入が未登録。下の「収入タイプを追加」か上のプリセットから選択</p>
           <button type="button" class="btn btn-primary btn-sm" id="empty-add-salary-btn">＋ まずは本業給与を追加</button>
         </div>
       `;
@@ -470,7 +470,7 @@
     });
 
     if (list.length === 0) {
-      gridEl.innerHTML = `<div style="grid-column:1/-1;color:var(--ink-muted);font-size:13px;padding:10px 4px;">該当する収入タイプが見つかりませんでした。別のキーワードをお試しください。</div>`;
+      gridEl.innerHTML = `<div style="grid-column:1/-1;color:var(--ink-muted);font-size:13px;padding:10px 4px;">該当する収入タイプなし。別のキーワードで検索</div>`;
       return;
     }
 
@@ -627,19 +627,19 @@
     const marginalEl = document.getElementById("marginal-callout");
     if (marginalEl) {
       if (s.totalEconomicProfit <= 0) {
-        marginalEl.innerHTML = "収入を入力すると、あと10万円追加で稼いだ時の税負担目安（限界税率）が表示されます。";
+        marginalEl.innerHTML = "収入を入力すると、あと10万円稼いだ時の税負担目安（限界税率）を表示";
       } else if (res.progressive.taxable > 0) {
         const extra10ManTax = Math.round(100000 * s.marginalCombinedRate);
         const extra10ManKeep = 100000 - extra10ManTax;
         marginalEl.innerHTML = `
           <strong>限界税率インサイト（総合課税）：</strong>
-          現在の最高適用税率は<strong>所得税 ${Math.round(s.marginalIncomeTaxRate * 100)}% ＋ 住民税 10%（計約 ${(s.marginalCombinedRate * 100).toFixed(1)}%）</strong>です。
-          この状態から仮想通貨や副業など総合課税で<strong>あと10万円</strong>稼ぐと、税金は約 <strong>${TE.formatYen(extra10ManTax)}</strong> 増え、手元に残るのは約 <strong>${TE.formatYen(extra10ManKeep)}</strong> です。
+          現在の最高適用税率は<strong>所得税 ${Math.round(s.marginalIncomeTaxRate * 100)}% ＋ 住民税 10%（計約 ${(s.marginalCombinedRate * 100).toFixed(1)}%）</strong>。
+          総合課税（仮想通貨・副業など）で<strong>あと10万円</strong>稼ぐと、税金は約 <strong>${TE.formatYen(extra10ManTax)}</strong> 増え、手元に残るのは約 <strong>${TE.formatYen(extra10ManKeep)}</strong>。
         `;
       } else {
         marginalEl.innerHTML = `
           <strong>限界税率インサイト：</strong>
-          現在の総合課税所得は控除内に収まっています（総合課税の所得税率 <strong>0%</strong>）。ただし住民税の基礎控除（43万円）を超えると住民税10%が課されます。
+          総合課税所得は控除内（所得税率 <strong>0%</strong>）。ただし住民税の基礎控除（43万円）を超えると住民税10%が課される。
         `;
       }
     }
@@ -721,7 +721,7 @@
       sub.textContent =
         taxable > 0
           ? `総合課税の課税所得 ${TE.formatYen(taxable)} がどの税率帯に配分されているか（所得税本税：${TE.formatYen(res.progressive.tax)}）`
-          : "総合課税の課税所得は 0円 です（申告分離課税・非課税のみ、または控除内）。";
+          : "総合課税の課税所得は 0円（申告分離課税・非課税のみ、または控除内）";
     }
   }
 
@@ -730,7 +730,7 @@
     if (!container) return;
 
     if (!comparisons || comparisons.length === 0) {
-      container.innerHTML = `<p style="color:var(--ink-muted);font-size:13px;margin:0;">利益がプラスになると、他の課税方式（株20.315%・2028年暗号資産分離課税・給与単体）との比較が表示されます。</p>`;
+      container.innerHTML = `<p style="color:var(--ink-muted);font-size:13px;margin:0;">利益がプラスになると、他の課税方式（株20.315%・2028年暗号資産分離課税・給与単体）との比較を表示</p>`;
       return;
     }
 
