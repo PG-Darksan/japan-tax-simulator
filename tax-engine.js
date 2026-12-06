@@ -169,12 +169,12 @@
     if (mode === "auto_employee") {
       const s = Math.max(0, safeNum(salaryForShakai));
       if (s <= 0) return 0;
-      // 会社員目安（健康保険約4.95%・厚生年金9.15%上限考慮・雇用保険0.55%）
+      // 会社員目安（令和8年度: 協会けんぽ平均9.9%の半分4.95%・厚生年金9.15%上限考慮・雇用保険0.5%）
       const healthBase = Math.min(s, 16680000);
       const pensionBase = Math.min(s, 9600000);
       const health = healthBase * 0.0495;
       const pension = pensionBase * 0.0915;
-      const employment = s * 0.0055;
+      const employment = s * 0.005;
       return Math.floor(health + pension + employment);
     }
     if (mode === "auto_self") {
