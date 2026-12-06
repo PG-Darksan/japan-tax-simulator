@@ -2,7 +2,7 @@
 
 日本で稼いだ金額にかかる **所得税・復興特別所得税・住民税・個人事業税・手取り額** を、多種多様な収入の組み合わせで一括試算できる Web アプリケーションです（2026年／令和8年 最新税制対応）。
 
-- **公開URL（GitHub Pages）**: https://pg-darksan.github.io/japan-tax-simulator/
+- **公開URL（GitHub Pages）**: https://japan-tax-simulator.hisator-notebook.com/
 
 ## 主な機能
 
